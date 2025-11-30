@@ -272,6 +272,9 @@ uploadBtn.addEventListener('click', async () => {
             uploadBtn.disabled = false;
             if (response && response.success) {
                 showStatus('Upload Complete!', 'success');
+                setTimeout(() => {
+                    formCard.classList.remove('visible');
+                }, 2000);
             } else {
                 showStatus('Error: ' + (response ? response.error : 'Unknown'), 'error');
             }

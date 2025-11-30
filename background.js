@@ -1,6 +1,6 @@
-// Background Service Worker
+importScripts('config.js');
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOsv94SxJwQa3Ije0uTsGJS8c0j7leIDVQf1ACC17YzHNS61CfyHI9DkX_bg-uqtbwow/exec"
+// Background Service Worker
 // Background Service Worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === 'UPLOAD') {
