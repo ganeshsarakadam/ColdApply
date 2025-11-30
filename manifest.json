@@ -1,0 +1,48 @@
+{
+    "manifest_version": 3,
+    "name": "Cold Apply",
+    "version": "1.1",
+    "description": "Upload Resume and JD to Google Drive",
+    "icons": {
+        "128": "assets/ColdApply.png"
+    },
+    "permissions": [
+        "identity",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://www.googleapis.com/*",
+        "https://script.google.com/*",
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "oauth2": {
+        "client_id": "775533631434-f03bftcf0vo0m894c0ks87phgotnlja5.apps.googleusercontent.com",
+        "scopes": [
+            "https://www.googleapis.com/auth/drive"
+        ]
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

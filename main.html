@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Apply Helper</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 240 10% 3.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 240 10% 3.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 240 10% 3.9%;
+            --primary: 240 5.9% 10%;
+            --primary-foreground: 0 0% 98%;
+            --secondary: 240 4.8% 95.9%;
+            --secondary-foreground: 240 5.9% 10%;
+            --muted: 240 4.8% 95.9%;
+            --muted-foreground: 240 3.8% 46.1%;
+            --accent: 240 4.8% 95.9%;
+            --accent-foreground: 240 5.9% 10%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 0 0% 98%;
+            --border: 240 5.9% 90%;
+            --input: 240 5.9% 90%;
+            --ring: 240 5.9% 10%;
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            width: 400px;
+            margin: 0;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .space-y-4>*+* {
+            margin-top: 1rem;
+        }
+
+        .space-y-2>*+* {
+            margin-top: 0.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"],
+        textarea {
+            height: 2.5rem;
+            width: 100%;
+            border-radius: var(--radius);
+            border: 1px solid hsl(var(--input));
+            background-color: transparent;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            color: hsl(var(--foreground));
+            box-sizing: border-box;
+            transition: all 0.15s ease;
+        }
+
+        textarea {
+            min-height: 80px;
+            height: auto;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: hsl(var(--ring));
+            box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.1);
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: hsl(var(--muted-foreground));
+        }
+
+        /* File Input Styling */
+        .file-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input[type="file"] {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+            width: 100%;
+        }
+
+        input[type="file"]::file-selector-button {
+            border: 0;
+            background: hsl(var(--secondary));
+            color: hsl(var(--secondary-foreground));
+            padding: 0.5rem 0.75rem;
+            border-radius: calc(var(--radius) - 2px);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background-color: hsl(var(--secondary) / 0.8);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            height: 2.5rem;
+            padding: 0 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 1px solid transparent;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover {
+            background-color: hsl(var(--primary) / 0.9);
+        }
+
+        .btn-outline {
+            border-color: hsl(var(--input));
+            background-color: transparent;
+            color: hsl(var(--foreground));
+        }
+
+        .btn-outline:hover {
+            background-color: hsl(var(--accent));
+            color: hsl(var(--accent-foreground));
+        }
+
+        .btn-sm {
+            height: 2rem;
+            padding: 0 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        /* Icons */
+        .icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Status */
+        #status {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+        }
+
+        #status.visible {
+            display: flex;
+        }
+
+        .status-success {
+            background-color: hsl(142.1 76.2% 36.3% / 0.15);
+            color: hsl(142.1 76.2% 36.3%);
+        }
+
+        .status-error {
+            background-color: hsl(var(--destructive) / 0.15);
+            color: hsl(var(--destructive));
+        }
+
+        .separator {
+            height: 1px;
+            background-color: hsl(var(--border));
+            margin: 1.5rem 0;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Cold Apply Helper</h1>
+        <p class="subtitle">Upload your resume and JD to Google Drive.</p>
+    </div>
+
+    <div class="space-y-4">
+        <div class="input-group">
+            <label for="resume">Resume</label>
+            <input type="file" id="resume" accept=".pdf,.docx,.doc">
+        </div>
+
+        <div class="input-group">
+            <div class="flex-row justify-between">
+                <label for="jd">Job Description</label>
+                <button type="button" id="grabSelection" class="btn btn-outline btn-sm" style="width: auto;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon">
+                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                        <polyline points="13 2 13 9 20 9"></polyline>
+                    </svg>
+                    Grab Selection
+                </button>
+            </div>
+            <textarea id="jd" placeholder="Paste JD here or grab from page..."></textarea>
+        </div>
+
+        <div class="separator"></div>
+
+        <button id="upload" class="btn btn-primary">
+            Upload to Drive
+        </button>
+    </div>
+
+    <div id="status"></div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
